@@ -1,3 +1,5 @@
+[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/H5L629ZHNX)
+
 # SuperTuxKart for the PlayStation 5
 
 A port of [SuperTuxKart](https://supertuxkart.net) 1.5 to native PS5
