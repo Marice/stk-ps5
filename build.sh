@@ -46,6 +46,11 @@ ls -la "$root/pkg/PPSA69421/eboot.bin"
 mkdir -p "$root/pkg/PPSA69421/sce_sys"
 cp "$root/sce_sys/param.json" "$root/sce_sys/icon0.png" "$root/pkg/PPSA69421/sce_sys/"
 
+# The 1.5 assets lack the benchmark selector and label that OptionsScreenVideo
+# looks up when opening Graphics, even when the selector will be hidden.
+video_menu=data/gui/screens/options/options_video.stkgui
+install -m 644 "$root/stk-code/$video_menu" "$root/pkg/PPSA69421/$video_menu"
+
 # A title may not list a folder, so the listing of the asset tree is written
 # down here and read back by ps5-posix.c: folder, name, d or f per line.
 (cd "$root/pkg/PPSA69421" && find data -mindepth 1 -printf '%h\t%f\t%y\n' \
