@@ -6,6 +6,10 @@ the title's `contentVersion` in `sce_sys/param.json`.
 
 ## [Unreleased]
 
+### Fixed
+- Opening Options → Graphics could crash because the 1.5 menu lacked the
+  benchmark selector and its label. The build now uses the menu from `stk-code`.
+
 ### Changed
 - Builds against the PS5 OpenGL SDK 1.0.2 release instead of a custom build
   of the SDK. Not yet tested on a console.

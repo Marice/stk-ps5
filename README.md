@@ -78,8 +78,13 @@ git -C stk-code apply ../patches/stk-code.patch
 ./tools/package.sh    # dist/PPSA69421.zip and its sha256
 ```
 
-`pkg/PPSA69421/data/` must hold the asset tree of the SuperTuxKart 1.5
-release; `build.sh` also writes the folder manifest (`dirs.txt`) from it.
+Put the SuperTuxKart 1.5 assets in `pkg/PPSA69421/data/` before running
+`build.sh`. The build copies `data/gui/screens/options/options_video.stkgui`
+from the same `stk-code` checkout as the executable, then writes the folder
+manifest (`dirs.txt`). The 1.5 menu lacks two controls the Graphics tab needs.
+When updating an existing install, transfer the menu too. `upload.sh --eboot`
+only sends the executable.
+
 `PS5_PAYLOAD_SDK`, `PACBREW`, `PS5_NATIVE_TOOL` and `PS5_OPENGL_SDK` override
 where things are looked for. `./upload.sh` copies the title folder to the
 console over FTP, and `./log.sh` reads `stk.log` back.

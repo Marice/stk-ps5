@@ -17,7 +17,18 @@ done
 mkdir -p "$root/dist"
 python3 -I - "$root/pkg" "$title" "$root/dist/$title.zip" <<'PY'
 import os, sys, zipfile
+from xml.etree import ElementTree
+
 base, title, out = sys.argv[1], sys.argv[2], sys.argv[3]
+layout = os.path.join(base, title, "data/gui/screens/options/options_video.stkgui")
+try:
+    menu = ElementTree.parse(layout)
+except (OSError, ElementTree.ParseError) as error:
+    sys.exit(f"Cannot read {layout} ({error})")
+for tag, name in (("spinner", "benchmarkSelect"), ("label", "benchmarkSelect_label")):
+    if menu.find(f".//{tag}[@id='{name}']") is None:
+        sys.exit(f"{layout} is missing {tag} {name}. Run build.sh again.")
+
 skip = {"stk.log", ".config", ".cache", ".local"}
 count = 0
 with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as z:
